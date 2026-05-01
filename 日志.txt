@@ -1,0 +1,529 @@
+Done
+PS D:\XiaoZhi\miaoban\esp-echo-ear-vocat> idf.py -p COM25 monitor
+Executing action: monitor
+Running idf_monitor in directory D:\XiaoZhi\miaoban\esp-echo-ear-vocat
+Executing "D:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe D:\Espressif\frameworks\esp-idf-v5.5.3\tools/idf_monitor.py -p COM25 -b 115200 --toolchain-prefix xtensa-esp32s3-elf- --target esp32s3 --revision 0 D:\XiaoZhi\miaoban\esp-echo-ear-vocat\build\xiaozhi.elf D:\XiaoZhi\miaoban\esp-echo-ear-vocat\build\bootloader\bootloader.elf --force-color -m 'D:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'D:\Espressif\frameworks\esp-idf-v5.5.3\tools\idf.py' '-p' 'COM25'"...
+--- Warning: GDB cannot open serial ports accessed as COMx
+--- Using \\.\COM25 instead...
+--- esp-idf-monitor 1.9.0 on \\.\COM25 115200
+--- Quit: Ctrl+] | Menu: Ctrl+T | Help: Ctrl+T followed by Ctrl+H
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x40386c3a
+--- 0x40386c3a: esp_cpu_wait_for_intr at D:/Espressif/frameworks/esp-idf-v5.5.3/components/esp_hw_support/cpu.c:64
+SPIWP:0xee
+Octal Flash Mode Enabled
+For OPI Flash, Use Default Flash Boot Mode
+mode:SLOW_RD, clock div:1
+load:0x3fce2820,len:0x498
+load:0x403c8700,len:0xc14
+--- 0x403c8700: _stext at ??:?
+load:0x403cb700,len:0x2b9c
+entry 0x403c8918
+--- 0x403c8918: call_start_cpu0 at D:/Espressif/frameworks/esp-idf-v5.5.3/components/bootloader/subproject/main/bootloader_start.c:27
+I (57) octal_psram: vendor id    : 0x0d (AP)
+I (57) octal_psram: dev id       : 0x03 (generation 4)
+I (57) octal_psram: density      : 0x05 (128 Mbit)
+I (59) octal_psram: good-die     : 0x01 (Pass)
+I (63) octal_psram: Latency      : 0x01 (Fixed)
+I (67) octal_psram: VCC          : 0x00 (1.8V)
+I (72) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (77) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (81) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (86) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (91) octal_psram: DriveStrength: 0x00 (1/1)
+I (95) MSPI Timing: Enter psram timing tuning
+I (100) esp_psram: Found 16MB PSRAM device
+I (103) esp_psram: Speed: 80MHz
+I (106) cpu_start: Multicore app
+I (120) cpu_start: GPIO 44 and 43 are used as console UART I/O pins
+I (120) cpu_start: Pro cpu start user code
+I (120) cpu_start: cpu freq: 240000000 Hz
+I (122) app_init: Application information:
+I (126) app_init: Project name:     xiaozhi
+I (130) app_init: App version:      2.0.5
+I (134) app_init: Compile time:     May  1 2026 18:08:12
+I (139) app_init: ELF file SHA256:  fa82f1fb2...
+I (143) app_init: ESP-IDF:          v5.5.3
+I (147) efuse_init: Min chip rev:     v0.0
+I (151) efuse_init: Max chip rev:     v0.99
+I (155) efuse_init: Chip rev:         v0.2
+I (159) heap_init: Initializing. RAM available for dynamic allocation:
+I (165) heap_init: At 3FCB16B8 len 00038058 (224 KiB): RAM
+I (170) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (175) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM
+I (180) heap_init: At 600FE000 len 00001FD8 (7 KiB): RTCRAM
+I (186) esp_psram: Adding pool of 16370K of PSRAM memory to heap allocator
+I (193) spi_flash: detected chip: mxic (opi)
+I (196) spi_flash: flash io: opi_str
+W (200) legacy_touch_driver: legacy touch driver is deprecated, please migrate to use driver/touch_sens.h
+I (209) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (215) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (222) main_task: Started on CPU0
+I (232) esp_psram: Reserving pool of 64K of internal memory for DMA/internal allocations
+I (232) main_task: Calling app_main()
+I (262) Board: UUID=59462aaf-76d4-4ef4-83e0-813c41d4f09f SKU=esp_vocat
+I (262) button: IoT Button Version: 4.1.6
+I (262) esp_vocat: EchoEar PCB Version: 1
+I (262) temperature_sensor: Range [-10°C ~ 80°C], error < 1°C
+I (272) st77916: LCD panel create success, version: 1.0.1
+I (522) gfx_timer: Timer manager initialized with FPS: 30 (period: 33 ms)
+E (522) gfx_anim: Animation source not set
+I (522) esp_vocat: Use 2MB of PSRAM for image cache
+I (522) esp_vocat: Initializing LVGL adapter, width:360, height:360
+I (532) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (532) esp_vocat: Starting LVGL adapter
+I (542) esp_lvgl:adapter: LVGL task started successfully
+I (542) ui_bridge: Cached emote display pointer: 0x3fcede9c
+I (552) pomodoro: Creating pomodoro timer UI
+I (602) pomodoro: Total frames: 70
+I (632) sleep_24h: Sleep 24h UI created: start=358° (current time), end=120°
+I (632) time_up: Creating alarm time up UI
+I (632) ui_bridge: LVGL display bridge initialized for 360x360
+I (642) Backlight: Set brightness to 75
+I (652) Cst816s: Initializing CST816S touch controller
+I (752) CST816S: Read ID disabled
+I (752) Cst816s: CST816S touch controller initialized successfully
+I (752) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: enabled)
+I (752) ui_bridge: Attaching gesture handler to input device: 0x3fcce11c
+I (762) esp_vocat: Touch registered successfully
+I (762) Touch: touch channel num: 1
+
+I (762) touch_lowlevel: Touch sensor lowlevel (v0.9.1) configured with 1 channels
+I (772) touch_lowlevel: Using default sample period: 11 ms (channels <= 8: 11ms, channels > 8: 17ms)
+I (782) Touch: Touch button 1 channel: 7
+I (782) button_touch: Touch Button Version: 0.1.0
+I (792) touch_fsm: Touch Sensor FSM created, version: 0.8.1
+I (792) touch_fsm: Control command 0
+I (802) touch_lowlevel: Touch sensor lowlevel started
+I (802) Touch: Registering button event callbacks for handle: 0x3fcce644
+I (812) esp_vocat: Touch sensor initialized successfully
+I (812) uart: ESP_INTR_FLAG_IRAM flag not set while CONFIG_UART_ISR_IN_IRAM is enabled, flag updated
+I (822) uart: queue free spaces: 20
+I (832) EchoBase: Echo base control initialized: UART1, TX=6, RX=5, Baud=115200
+I (842) BEAT_DETECTION: Bass frequency range: 200-300 Hz, bins: 6-10
+I (842) AudioAnalysis: Beat detection initialized successfully (channels: 2)
+I (892) DOA_TRACKER: DOA tracker initialized
+I (892) DOA_TRACKER: DOA tracker enabled
+I (892) audio_doa_app: audio_doa_app_create success
+I (892) AudioAnalysis: Audio DOA app created successfully
+I (892) MCP: Add tool: self.echo_base.set_action
+I (902) MCP: Add tool: self.echo_base.set_audio_mode
+I (902) MCP: Add tool: self.pomodoro.start
+I (912) MCP: Add tool: self.pomodoro.control
+I (912) MCP: Add tool: self.sleep.start
+I (912) MCP: Add tool: self.pet.set_emotion
+I (922) MCP: Add tool: self.pet.get_status
+I (922) MCP: Add tool: self.pet.interact
+I (932) PetMCP: Pet MCP tools registered
+I (932) PetCompanion: Pet companion initialized (interactions=2, intimacy=15)
+I (942) Application: STATE: starting
+I (942) BoxAudioCodec: input_reference: 0, input_channels: 2
+I (952) BoxAudioCodec: input_sample_rate: 16000, output_sample_rate: 16000
+I (952) BoxAudioCodec: Duplex channels created
+I (962) ES8311: Work in Slave mode
+I (972) ES7210: Work in Slave mode
+I (972) ES7210: Enable ES7210_INPUT_MIC1
+I (982) ES7210: Enable ES7210_INPUT_MIC2
+I (982) ES7210: Enable ES7210_INPUT_MIC3
+I (982) ES7210: Enable ES7210_INPUT_MIC4
+I (992) ES7210: Enable TDM mode
+I (992) BoxAudioCodec: BoxAudioDevice initialized
+I (992) I2S_IF: channel mode 2 bits:16/16 channel:2 mask:3
+I (992) I2S_IF: TDM Mode 0 bits:16/16 channel:2 sample_rate:16000 mask:3
+I (1002) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:3
+I (1002) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:3
+I (1012) ES7210: Bits 16
+I (1022) ES7210: Enable ES7210_INPUT_MIC1
+I (1022) ES7210: Enable ES7210_INPUT_MIC2
+I (1022) touch_fsm: Channel 7: Baseline found: 16096
+I (1022) ES7210: Enable ES7210_INPUT_MIC3
+I (1032) ES7210: Enable ES7210_INPUT_MIC4
+I (1032) ES7210: Enable TDM mode
+I (1042) ES7210: Unmuted
+I (1042) Adev_Codec: Open codec device OK
+I (1042) AudioCodec: Set input enable to true
+I (1042) I2S_IF: channel mode 0 bits:16/16 channel:2 mask:1
+I (1052) I2S_IF: STD Mode 1 bits:16/16 channel:2 sample_rate:16000 mask:1
+I (1072) Adev_Codec: Open codec device OK
+I (1072) AudioCodec: Set output enable to true
+I (1072) AudioCodec: Audio codec started
+I (1072) pp: pp rom version: e7ae62f
+I (1072) net80211: net80211 rom version: e7ae62f
+I (1092) wifi:wifi driver task: 3fce8d14, prio:23, stack:6144, core=0
+I (1092) wifi:wifi firmware version: 4df78f2
+I (1092) wifi:wifi certification version: v7.0
+I (1092) wifi:config NVS flash: disabled
+I (1102) wifi:config nano formatting: enabled
+I (1102) wifi:Init data frame dynamic rx buffer num: 6
+I (1102) wifi:Init dynamic rx mgmt buffer num: 5
+I (1112) wifi:Init management short buffer num: 32
+I (1112) wifi:Init dynamic tx buffer num: 32
+I (1122) wifi:Init static tx FG buffer num: 2
+I (1122) wifi:Init static rx buffer size: 1600
+I (1132) wifi:Init static rx buffer num: 3
+I (1132) wifi:Init dynamic rx buffer num: 6
+I (1132) sleep_24h: range: start=358° -> 23:53, end=120° -> 08:00
+I (1142) wifi_init: rx ba win: 3
+I (1142) wifi_init: accept mbox: 6
+I (1152) wifi_init: tcpip mbox: 16
+I (1152) wifi_init: udp mbox: 6
+I (1152) wifi_init: tcp mbox: 6
+I (1152) wifi_init: tcp tx win: 5760
+I (1162) wifi_init: tcp rx win: 5760
+I (1162) wifi_init: tcp mss: 1440
+I (1162) phy_init: phy_version 711,97bcf0a2,Aug 25 2025,19:04:10
+Handle: cmd=00, 00 01
+I (1172) BaseControl: Echo base connected (reinserted)
+W (1182) EmoteDisplay: SetDialogAnim: No emoji data found for insert
+I (1222) wifi:mode : sta (90:e5:b1:a8:ad:78)
+I (1222) wifi:enable tsf
+I (1222) EmoteDisplay: ShowNotification: 扫描 Wi-Fi...
+Handle: cmd=00, 00 01
+I (1952) touch_fsm: Channel 7: Baseline found: 16096
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (3622) WifiStation: Found AP: CMCC-WiFi5-24FA, BSSID: 3a:a9:1c:55:04:fc, RSSI: -44, Channel: 13, Authmode: 3
+I (3632) EmoteDisplay: ShowNotification: 连接 CMCC-WiFi5-24FA...
+W (3632) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (4362) touch_fsm: Channel 7: Baseline found: 16051
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (5472) wifi:new:<13,0>, old:<1,0>, ap:<255,255>, sta:<13,0>, prof:1, snd_ch_cfg:0x0
+I (5472) wifi:state: init -> auth (0xb0)
+I (5472) wifi:state: auth -> assoc (0x0)
+I (5482) wifi:state: assoc -> run (0x10)
+I (5582) wifi:connected with CMCC-WiFi5-24FA, aid = 16, channel 13, BW20, bssid = 3a:a9:1c:55:04:fc
+I (5582) wifi:security: WPA2-PSK, phy: bgn, rssi: -44
+I (5582) wifi:pm start, type: 1
+
+I (5592) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (5602) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (5612) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (6642) wifi:<ba-add>idx:0 (ifx:0, 3a:a9:1c:55:04:fc), tid:0, ssn:1435, winSize:64
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (7662) esp_netif_handlers: sta ip: 192.168.10.23, mask: 255.255.255.0, gw: 192.168.10.1
+I (7662) WifiStation: Got IP: 192.168.10.23
+I (7662) EmoteDisplay: ShowNotification: 已连接 CMCC-WiFi5-24FA
+I (7662) Assets: The storage free size is 11200 KB
+Handle: cmd=00, 00 01
+I (7672) Assets: The partition size is 5500 KB
+I (8022) Assets: The checksum calculation time is 350 ms
+I (8032) MODEL_LOADER: The storage free size is 5696 KB
+I (8032) MODEL_LOADER: The partition size is 2048 KB
+I (8032) MODEL_LOADER: Successfully load srmodels
+I (8032) AudioService: AFE data processed callback registered in AfeWakeWord
+I (8042) AudioService: VAD state change callback registered in AfeAudioProcessor
+I (8052) AudioService: VAD state change callback registered in AfeWakeWord
+I (8062) AudioService: Audio data processed callback registered
+I (8072) EmoteDisplay: layout: eye_anim     | GFX_ALIGN_LEFT_MID  (3) |   10,   10 |    0x0
+I (8072) EmoteDisplay: layout: emerg_dlg    | GFX_ALIGN_CENTER    (4) |    0,    0 |    0x0
+I (8082) EmoteDisplay: layout: status_icon  | GFX_ALIGN_TOP_MID   (1) | -100,   38 |    0x0
+I (8092) EmoteDisplay: layout: charge_icon  | GFX_ALIGN_TOP_MID   (1) |  -72,   48 |    0x0
+W (8092) EmoteDisplay: AddLayoutData: UI element 'charge_icon' not found
+I (8102) EmoteDisplay: layout: battery_label | GFX_ALIGN_TOP_MID   (1) | -102,   51 |   30x20
+W (8112) EmoteDisplay: AddLayoutData: UI element 'battery_label' not found
+I (8122) EmoteDisplay: layout: toast_label  | GFX_ALIGN_TOP_MID   (1) |    0,   40 |  160x40
+I (8122) EmoteDisplay: layout: clock_label  | GFX_ALIGN_TOP_MID   (1) |    0,   40 |   80x40
+I (8162) EmoteDisplay: layout: listen_anim  | GFX_ALIGN_TOP_MID   (1) |    0,   25 |    0x0
+W (8162) Assets: Invalid layout item 8: missing required fields
+I (8162) EmoteDisplay: layout: qrcode       | GFX_ALIGN_CENTER    (4) |    0,   30 |    0x0
+Handle: cmd=00, 00 01
+W (8212) EmoteDisplay: AddLayoutData: UI element 'qrcode' not found
+I (8212) EmoteDisplay: SetEmotion: microchip_ai
+I (8212) Application: STATE: activating
+I (8212) Ota: Current version: 2.0.5
+I (8402) esp-x509-crt-bundle: Certificate validated
+Handle: cmd=00, 00 01
+I (8822) HttpClient: Established new connection to api.tenclass.net:443
+I (9032) HttpClient: HTTP connection closed
+I (9032) Ota: Current is the latest version
+I (9032) Ota: Running partition: ota_0
+I (9032) MCP: Add tool: self.get_device_status
+I (9032) MCP: Add tool: self.audio_speaker.set_volume
+I (9042) MCP: Add tool: self.screen.set_brightness
+I (9042) MCP: Add tool: self.get_system_info [user]
+I (9052) MCP: Add tool: self.reboot [user]
+I (9052) MCP: Add tool: self.upgrade_firmware [user]
+I (9062) MCP: Add tool: self.assets.set_download_url [user]
+I (9062) MQTT: Connecting to endpoint mqtt.xiaozhi.me
+Handle: cmd=00, 00 01
+I (9192) esp-x509-crt-bundle: Certificate validated
+I (9572) MQTT: Connected to endpoint
+I (9572) SystemInfo: free sram: 80111 minimal sram: 56219
+I (9572) Application: STATE: idle
+I (9572) EmoteDisplay: SetEmotion: neutral
+I (9582) AfeWakeWord: Model 0: wn9_nihaomiaoban_tts2
+I (9582) AfeWakeWord: input_format: MM
+I (9582) AFE_CONFIG: Set WakeNet Model: wn9_nihaomiaoban_tts2
+I (9592) AFE_CONFIG: Set Second WakeNet Model: wn9_nihaoxiaozhi_tts
+Handle: cmd=00, 00 01
+MC Quantized wakenet9: wakenet9_tts2h12_你好喵伴_3_0.632_0.637, tigger:v4, mode:4, p:0, (Nov 11 2025 10:37:06)
+MC Quantized wakenet9: wakenet9l_tts1h8_你好小智_3_0.631_0.635, tigger:v4, mode:4, p:0, (Nov 11 2025 10:37:06)
+I (9762) AFE: AFE Version: (2MIC_V250113)
+I (9762) AFE: Input PCM Config: total 2 channels(2 microphone, 0 playback), sample rate:16000
+I (9772) AFE: AFE Pipeline: [input] -> |SE(BSS)| -> |VAD(WebRTC)| -> |WakeNet(wn9_nihaomiaoban_tts2,w|SE(BSS)| -> [output]
+
+/********** General AFE (Audio Front End) Parameter **********/
+pcm_config.total_ch_num: 2
+pcm_config.mic_num: 2: [ ch0, ch1 ]
+pcm_config.ref_num: 0: [  ]
+pcm_config.sample_rate: 16000
+afe_type: SR
+afe_mode: HIGH PERF
+afe_perferred_core: 1
+afe_perferred_priority: 1
+afe_ringbuf_size: 50
+memory_alloc_mode: 3
+afe_linear_gain: 1.0
+debug_init: false
+fixed_first_channel: false
+
+/********** AEC (Acoustic Echo Cancellation) **********/
+aec_init: false
+aec mode: SR_HIGH_PERF
+aec_filter_length: 4
+
+/********** SE (Speech Enhancement, Microphone Array Processing) **********/
+se_init: true, model: BSS
+
+/********** NS (Noise Suppression) **********/
+ns_init: false
+ns model name: WEBRTC
+
+/********** VAD (Voice Activity Detection) **********/
+vad_init: true
+vad_mode: 3
+vad_model_name: NULL
+vad_min_speech_ms: 128
+vad_min_noise_ms: 64
+vad_delay_ms: 128
+vad_mute_playback: false
+vad_enable_channel_trigger: false
+
+/********** WakeNet (Wake Word Engine) **********/
+wakenet_init: true
+wakenet_model_name: wn9_nihaomiaoban_tts2
+wakenet_model_name_2: wn9_nihaoxiaozhi_tts
+wakenet_mode: 0
+
+/********** AGC (Automatic Gain Control) **********/
+agc_init: false
+agc_mode: WAKENET
+agc_compression_gain_db: 9
+agc_target_level_dbfs: 9
+
+/**************************************************/
+I (9902) AfeWakeWord: Audio detection task started, feed size: 1024 fetch size: 512
+I (9912) EmoteDisplay: ShowNotification: 版本 2.0.5
+I (9912) AudioService: OpusHead: version=1, channels=1, sample_rate=16000
+I (9942) main_task: Returned from app_main()
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (13422) AudioAnalysis: Estimated direction: 46.67
+I (13422) EchoBase: Set echo base angle: 46
+Output: AA 55 00 03 01 00 2E 2F
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (15982) DOA_TRACKER: Front-facing speech detected (continuous 90 degrees for 1000 ms)
+I (16042) AudioAnalysis: Estimated direction: 82.50
+I (16042) EchoBase: Set echo base angle: 82
+Output: AA 55 00 03 01 00 52 53
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (17972) AudioAnalysis: Estimated direction: 19.00
+I (17972) EchoBase: Set echo base angle: 19
+Output: AA 55 00 03 01 00 13 14
+I (18122) Application: STATE: connecting
+I (18122) EmoteDisplay: SetEmotion: neutral
+I (18242) MQTT: Session ID: 66d4c807
+I (18242) wifi:Set ps type: 0, coexist: 0
+
+W (18242) Application: Server sample rate 24000 does not match device output sample rate 16000, resampling may cause distortion
+I (18242) Application: Wake word detected: 你好喵伴
+Handle: cmd=00, 00 01
+I (18582) AfeWakeWord: Encode wake word opus 66 packets in 458 ms
+I (18582) Application: STATE: listening
+I (18632) EmoteDisplay: SetEmotion: neutral
+I (18652) Application: >> 你好喵伴
+W (18662) AFE_CONFIG: AFE_TYPE_VC only support single microphone channel. If input is multi-channels, the first channel will be selected
+W (18662) AFE_CONFIG: For single microphone channel, SE is deactivated.
+I (18672) AFE: AFE Version: (1MIC_V250121)
+I (18672) AFE: Input PCM Config: total 2 channels(1 microphone, 0 playback), sample rate:16000
+I (18682) AFE: AFE Pipeline: [input] -> |VAD(WebRTC)| -> [output]
+I (18682) AfeAudioProcessor: Audio communication task started, feed size: 512 fetch size: 512
+I (18692) Application: STATE: speaking
+I (19002) EmoteDisplay: SetEmotion: happy
+Handle: cmd=00, 00 01
+I (19232) Application: << 你好呀，今天是劳动节，快乐大爆发模式启动！
+I (19472) AudioService: Resampling audio from 24000 to 16000
+I (19472) OpusResampler: Resampler configured with input sample rate 24000 and output sample rate 16000
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (23672) Application: << 要来杯奶茶信号满格的快乐吗？
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (26732) Application: STATE: listening
+I (26742) DOA_TRACKER: Front-facing speech detected (continuous 90 degrees for 1000 ms)
+I (26772) EmoteDisplay: SetEmotion: neutral
+Handle: cmd=00, 00 01
+I (27312) AudioAnalysis: Estimated direction: 96.67
+I (27312) EchoBase: Set echo base angle: 96
+Output: AA 55 00 03 01 00 60 61
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (29292) touch_fsm: Channel 7: Baseline found: 16049
+Handle: cmd=00, 00 01
+I (29642) touch_fsm: Channel 7: Baseline found: 16049
+Handle: cmd=00, 00 01
+I (30142) Application: >> 展示你的表情。
+I (30152) Application: STATE: speaking
+I (30442) EmoteDisplay: SetEmotion: winking
+Handle: cmd=00, 00 01
+I (30582) Application: << 眨眨眼就闪成小星星，你肯定是你会！
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (34262) Application: STATE: listening
+I (34282) EmoteDisplay: SetEmotion: neutral
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (37152) Application: STATE: speaking
+I (37152) Application: >> 换一个其他的。
+Handle: cmd=00, 00 01
+I (37592) EmoteDisplay: SetEmotion: loving
+I (37872) Application: << 霍然开朗、家门大吉、风生水起，今天必须开大招！
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (42482) Application: STATE: listening
+Handle: cmd=00, 00 01
+I (42522) EmoteDisplay: SetEmotion: neutral
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (44512) sleep_24h: range: start=358° -> 23:54, end=120° -> 08:00
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (47062) Application: >> 嗯，再给我展示一个不一样的表情。
+I (47062) Application: STATE: speaking
+Handle: cmd=00, 00 01
+I (47632) Application: << 瑶笑子刀，子刀开道，今天必须炸场！
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (51092) Application: STATE: listening
+I (51102) EmoteDisplay: SetEmotion: neutral
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (55102) Application: STATE: speaking
+I (55102) Application: >> 再展示一个表情。
+Handle: cmd=00, 00 01
+I (55612) Application: << 子刀开道，快乐大爆发，今天必须炸场！
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (60142) Application: STATE: listening
+I (60162) EmoteDisplay: SetEmotion: neutral
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (64702) Application: >> 我让你展示表情。
+I (64702) Application: STATE: speaking
+Handle: cmd=00, 00 01
+I (65222) EmoteDisplay: SetEmotion: cool
+I (65412) Application: << 你肯定是你会，眨眨眼就闪成小星星！
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (69032) Application: STATE: listening
+I (69042) EmoteDisplay: SetEmotion: neutral
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+Handle: cmd=00, 00 01
+I (73752) Application: >> 展示一个开心的表情。
+I (73752) Application: STATE: speaking
+Handle: cmd=00, 00 01
+I (74062) EmoteDisplay: SetEmotion: laughing
+I (74212) Application: << 快乐大爆发，奶茶信号满格，今天必须嗨翻天！
