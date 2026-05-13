@@ -502,8 +502,20 @@ void EmoteDisplay::SetEmotion(const char* const emotion)
         gfx_obj_set_visible(g_obj_anim_eye, true);
         gfx_anim_start(g_obj_anim_eye);
     } else {
-        gfx_anim_stop(g_obj_anim_eye);
-        gfx_obj_set_visible(g_obj_anim_eye, false);
+        ESP_LOGW(TAG, "Emote '%s' not found, falling back to neutral", emotion);
+        const AssetData fallback = GetEmojiData("neutral");
+        if (fallback.data) {
+            gfx_anim_set_auto_mirror(g_obj_anim_eye, true);
+            gfx_obj_align(g_obj_anim_eye, GFX_ALIGN_LEFT_MID, 10, 10);
+            gfx_anim_stop(g_obj_anim_eye);
+            gfx_anim_set_src(g_obj_anim_eye, fallback.data, fallback.size);
+            gfx_anim_set_segment(g_obj_anim_eye, 0, 0xFFFF, 20, false);
+            gfx_obj_set_visible(g_obj_anim_eye, true);
+            gfx_anim_start(g_obj_anim_eye);
+        } else {
+            gfx_anim_stop(g_obj_anim_eye);
+            gfx_obj_set_visible(g_obj_anim_eye, false);
+        }
     }
 }
 

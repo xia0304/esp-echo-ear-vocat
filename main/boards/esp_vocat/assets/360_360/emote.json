@@ -27,5 +27,6 @@
     {"emote": "question",    "src": "question.eaf",    "loop": false, "fps": 20},
     {"emote": "beat_swing",  "src": "beat_swing.eaf",  "loop": true,  "fps": 20},
     {"emote": "eat",         "src": "eat.eaf",         "loop": false, "fps": 20},
-    {"emote": "tried",       "src": "tried.eaf",       "loop": false, "fps": 20}
+    {"emote": "tried",       "src": "tried.eaf",       "loop": false, "fps": 20},
+    {"emote": "microchip_ai","src": "winking.eaf",     "loop": true,  "fps": 20}
 ]
