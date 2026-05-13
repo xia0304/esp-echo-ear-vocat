@@ -12,7 +12,27 @@ releases/
 main/assets/lang_config.h
 .DS_Store
 .cache
+.claude/settings.local.json
 *.pyc
 # *.bin
 mmap_generate_*.h
 .clangd
+.idea/
+
+# Thesis / graduation project files
+*.docx
+*.doc
+*.pptx
+*毕业设计*
+*论文*
+*答辩*
+*评审*
+*review*.md
+*_files/
+ppt_assets/
+ppt_review_preview*/
+回退作废文件/
+文献/
+过程稿/
+*AIGC检测报告/
+~$*
