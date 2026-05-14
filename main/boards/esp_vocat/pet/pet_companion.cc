@@ -139,20 +139,21 @@ const char* PetCompanion::GetStatusJson() const {
 
 void PetCompanion::UpdateIdleBehavior() {
     TimeOfDay tod = GetTimeOfDay();
-    IdleBehavior behavior = idle_behavior_.Tick(idle_tick_count_, tod);
+    IdleBehavior behavior = idle_behavior_.Tick(idle_tick_count_, tod, emotion_.current);
 
     if (behavior == IdleBehavior::kNone) {
         return;
     }
 
-    // Self-talk: display a quip on screen
+    // Self-talk: display a quip on screen with varied emote
     if (behavior == IdleBehavior::kSelfTalk) {
         const char* quip = PetIdleBehavior::GetRandomQuip();
-        ESP_LOGI(TAG, "Idle self-talk: %s", quip);
-        Application::GetInstance().Schedule([quip]() {
+        const char* emote = PetIdleBehavior::GetRandomSelfTalkEmote();
+        ESP_LOGI(TAG, "Idle self-talk: %s (emote: %s)", quip, emote);
+        Application::GetInstance().Schedule([quip, emote]() {
             auto display = Board::GetInstance().GetDisplay();
             if (display) {
-                display->SetEmotion("question");
+                display->SetEmotion(emote);
                 display->SetChatMessage("pet", quip);
             }
         });
@@ -175,10 +176,15 @@ void PetCompanion::UpdateIdleBehavior() {
             }
         });
 
-        // Trigger base action for look_around
-        if (behavior == IdleBehavior::kLookAround && board_ &&
-            board_->GetBaseControl() && board_->GetBaseControl()->IsOnline()) {
-            vocat_base_control_set_action(VOCAT_BASE_CMD_SET_ACTION_LOOK_AROUND);
+        // Trigger base action for look behaviors
+        if (board_ && board_->GetBaseControl() && board_->GetBaseControl()->IsOnline()) {
+            if (behavior == IdleBehavior::kLookAround) {
+                vocat_base_control_set_action(VOCAT_BASE_CMD_SET_ACTION_LOOK_AROUND);
+            } else if (behavior == IdleBehavior::kLookLeft) {
+                vocat_base_control_set_angle(45);
+            } else if (behavior == IdleBehavior::kLookRight) {
+                vocat_base_control_set_angle(135);
+            }
         }
     }
 }
